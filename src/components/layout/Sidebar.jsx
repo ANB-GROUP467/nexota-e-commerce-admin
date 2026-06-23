@@ -1,9 +1,32 @@
+import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { LogOut, X } from "lucide-react";
 import { adminNavigation } from "../../constants/navigation";
 import { BRAND } from "../../constants/brand";
+import logoSrc from "../../../public/logo.png";
+
+const LOGO_FALLBACKS = [BRAND.logo, "/logo.png", "/nexota-logo.png"].filter(
+  Boolean,
+);
 
 function Sidebar({ open, onClose, onLogout }) {
+  const [logoIndex, setLogoIndex] = useState(0);
+
+  const visibleNavigation = adminNavigation.filter((item) => {
+    const key = `${item.id || ""} ${item.label || ""} ${item.path || ""}`
+      .toLowerCase()
+      .trim();
+
+    return !key.includes("coupon");
+  });
+
+  const handleLogoError = () => {
+    setLogoIndex((current) => {
+      const next = current + 1;
+      return next < LOGO_FALLBACKS.length ? next : current;
+    });
+  };
+
   return (
     <aside
       className={[
@@ -14,11 +37,20 @@ function Sidebar({ open, onClose, onLogout }) {
       ].join(" ")}
     >
       <div className="flex min-h-12 items-center gap-3">
-        <img
-          src={BRAND.logo}
-          alt={BRAND.name}
-          className="h-12 w-12 shrink-0 rounded-2xl bg-slate-50 object-contain p-1 ring-1 ring-slate-200"
-        />
+        <div className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-2xl bg-slate-50 ring-1 ring-slate-200">
+          {logoSrc ? (
+            <img
+              src={logoSrc}
+              alt={BRAND.name}
+              onError={handleLogoError}
+              className="h-10 w-10 object-contain"
+            />
+          ) : (
+            <span className="text-lg font-black text-[#015DF0]">
+              {(BRAND.name || "N").slice(0, 1)}
+            </span>
+          )}
+        </div>
 
         <div className="min-w-0">
           <h1 className="truncate text-xl font-black leading-tight text-[#0D1B3E]">
@@ -40,7 +72,7 @@ function Sidebar({ open, onClose, onLogout }) {
       </div>
 
       <nav className="mt-8 grid gap-1.5 overflow-y-auto overscroll-contain pr-1">
-        {adminNavigation.map((item, index) => {
+        {visibleNavigation.map((item, index) => {
           const Icon = item.icon;
 
           return (
@@ -72,6 +104,7 @@ function Sidebar({ open, onClose, onLogout }) {
                   >
                     <Icon size={18} />
                   </span>
+
                   <span className="truncate">{item.label}</span>
                 </>
               )}
@@ -100,6 +133,7 @@ function Sidebar({ open, onClose, onLogout }) {
               opacity: 0;
               transform: translateX(-10px);
             }
+
             to {
               opacity: 1;
               transform: translateX(0);
