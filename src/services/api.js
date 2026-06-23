@@ -1,7 +1,8 @@
 import axios from "axios";
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:3000/api";
+  import.meta.env.VITE_API_URL ||
+  "https://backend-for-nexota-ecommerce-fyob.vercel.app/api";
 
 const TOKEN_KEY = "nexota_admin_token";
 const USER_KEY = "nexota_admin_user";
