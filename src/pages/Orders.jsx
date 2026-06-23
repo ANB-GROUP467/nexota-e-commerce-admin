@@ -3,7 +3,7 @@ import { RotateCcw, Trash2, XCircle } from "lucide-react";
 
 import ActionButton from "../components/ui/ActionButton";
 import DataTable from "../components/ui/DataTable";
-import PageHeader from "../components/ui/PageHeader";
+import PageHeader from "../components/ui/pageHeader";
 import Panel from "../components/ui/Panel";
 import StatusBadge from "../components/ui/StatusBadge";
 
